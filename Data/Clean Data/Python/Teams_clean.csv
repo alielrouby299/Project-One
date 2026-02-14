@@ -1,0 +1,201 @@
+Team_ID,Team_Name,League,Founded_Year,Country,Stadium_Capacity,Coach_Name
+1,Lake Ninaview FC,Bundesliga,1890,Taiwan,54430,Erin Martinez
+2,East Carolineland FC,Premier League,1972,Tanzania,59033,Kevin Ellis
+3,Sarahtown FC,Premier League,1955,China,76553,Kevin Johnson
+4,Paulfurt FC,Serie A,1903,India,77310,Andrea King
+5,Port Matthewburgh FC,La Liga,1932,Iceland,89600,Theresa Bright
+6,Jessicashire FC,Bundesliga,2003,Kazakhstan,45083,Ronald Morse
+7,Ellisburgh FC,Bundesliga,1989,Latvia,50109,Andrea Wall
+8,Harrisshire FC,Premier League,2001,Liberia,34092,Christopher Banks
+9,North Taraland FC,Bundesliga,2016,Tuvalu,78800,Julie Hicks
+10,Timothyville FC,Ligue 1,1948,Uzbekistan,71259,Brian Castaneda
+11,South Vincentstad FC,Ligue 1,1927,Zimbabwe,66665,Levi Cunningham
+12,Kellystad FC,La Liga,1897,Canada,36874,Alexandra Scott
+13,Lake Juliebury FC,Bundesliga,1978,Venezuela,51159,Brittany Cox
+14,Donaldport FC,La Liga,1884,Chile,61366,Deborah Schmidt
+15,Lake Roger FC,Bundesliga,1901,Suriname,66310,Wendy Martin
+16,North Michelle FC,Serie A,1980,Reunion,44174,Micheal Taylor
+17,Johnstonhaven FC,Ligue 1,1911,Papua New Guinea,29967,Austin Smith
+18,South Robertberg FC,Ligue 1,1936,Singapore,68701,Jesse Roberts
+19,West Angelastad FC,La Liga,1970,Kiribati,46045,Barry Lee
+20,Chamberstown FC,Premier League,1943,United States Minor Outlying Islands,25639,Ronald Owen
+21,Williamhaven FC,Ligue 1,1925,Cocos (Keeling) Islands,14153,Denise Adams
+22,Jenniferburgh FC,Serie A,1916,Vanuatu,48708,Tammy Gentry
+23,South James FC,Serie A,1962,Bouvet Island (Bouvetoya),27345,Kimberly Miranda
+24,East Rachel FC,La Liga,1934,Sri Lanka,68674,David Molina
+25,West Debbie FC,Ligue 1,1924,Heard Island and McDonald Islands,64229,Cody Wilson
+26,Lake Cynthia FC,Premier League,1918,Serbia,19965,Daniel Shields
+27,Jacobsmouth FC,Serie A,1911,Guernsey,85143,Matthew Herrera
+28,Williamport FC,Bundesliga,1931,Kiribati,54191,Lauren Nixon
+29,Mcdonaldburgh FC,La Liga,1946,Lao People's Democratic Republic,21583,James Sawyer
+30,Lake Troyhaven FC,Ligue 1,2020,Greenland,68754,Paul Buchanan
+31,Sparksshire FC,Serie A,1999,Palau,42388,Jorge Snyder
+32,Lake Mariaville FC,Ligue 1,2011,Nauru,66090,Michelle Marquez
+33,Lake Austintown FC,Bundesliga,1906,Central African Republic,82002,Shannon Levy
+34,East Garyhaven FC,La Liga,1949,Saint Martin,42285,Katelyn Cowan
+35,Weaverborough FC,La Liga,1921,Bouvet Island (Bouvetoya),53564,Sherri Perez
+36,Mauricestad FC,Premier League,1917,Romania,39946,Megan Bridges
+37,Jacksonmouth FC,Bundesliga,1989,Lebanon,16807,Pamela Rodriguez
+38,Rodneyfort FC,La Liga,2009,Sweden,85905,Stephanie Lloyd MD
+39,North Kelli FC,Premier League,2015,French Guiana,72837,James Gonzales
+40,Anthonyberg FC,Bundesliga,1925,Afghanistan,36500,Samuel Peterson
+41,West Jenniferfurt FC,Ligue 1,1891,Greenland,24788,Carmen Bishop
+42,Schultzchester FC,Bundesliga,1896,Kenya,66767,William Giles
+43,East Brettview FC,Ligue 1,1893,Libyan Arab Jamahiriya,71155,Kiara Mcintyre
+44,Arianaport FC,Ligue 1,2010,Sudan,13764,Heather Fields
+45,East Michelle FC,Premier League,1886,South Africa,42305,Amy Moody
+46,East Rachel FC,Serie A,1997,Bermuda,52639,Richard Ho
+47,New Candace FC,Serie A,1978,Northern Mariana Islands,50344,Daniel Perez
+48,Lake Ericfort FC,Serie A,1999,Cambodia,67469,Thomas Krueger
+49,New Kimberlymouth FC,La Liga,1995,Congo,79425,Zachary Perez
+50,Mariaville FC,La Liga,1914,Egypt,25402,Tiffany Hernandez
+51,Thomasbury FC,Bundesliga,1923,Greece,86195,Linda Walters
+52,Vargasville FC,Serie A,1913,Ukraine,77948,Melissa Vance
+53,Lake Nicholashaven FC,La Liga,2015,Estonia,33871,Jessica Harris
+54,Johnsonmouth FC,Bundesliga,1961,Armenia,80880,James Jones
+55,Sheilaborough FC,Ligue 1,2015,Taiwan,28594,Zachary Henry
+56,Meaganfurt FC,Bundesliga,1961,China,73637,Colin Hernandez
+57,Herreraside FC,La Liga,1976,Samoa,37153,Stephanie Ruiz
+58,Lake Alan FC,Ligue 1,1970,Eritrea,55616,Donald King
+59,West Jacqueline FC,Premier League,1967,Turks and Caicos Islands,75402,Alexander Willis
+60,Jasonburgh FC,Serie A,1963,Armenia,70715,Rebecca Aguirre
+61,Mayermouth FC,Ligue 1,1900,Chile,14473,Elizabeth Ho
+62,Thompsonchester FC,La Liga,1906,Zimbabwe,43552,Paige Griffin
+63,Port Kayleeberg FC,Bundesliga,1911,Paraguay,68580,Christopher Campbell
+64,New Nicholas FC,Bundesliga,1906,Svalbard & Jan Mayen Islands,40569,Joseph Brewer
+65,South William FC,Ligue 1,1930,Canada,72464,Patricia Thomas
+66,Port Jenniferstad FC,Premier League,1917,Svalbard & Jan Mayen Islands,72953,Morgan Ortiz
+67,Michaelmouth FC,Serie A,1895,Senegal,11464,Tracy White
+68,Chavezchester FC,Bundesliga,1981,Niger,30677,Richard Maldonado
+69,Coopermouth FC,Premier League,1941,Niger,67617,Robert Castro
+70,Alisonhaven FC,Bundesliga,1924,Saint Helena,82689,Kimberly Benjamin
+71,Zavalaville FC,La Liga,1900,Isle of Man,16560,Billy Butler
+72,Port Amanda FC,Serie A,1974,Sao Tome and Principe,65422,Whitney Edwards
+73,Port Nathanielton FC,Premier League,1959,Croatia,86700,Nicole Lopez
+74,Adrianafurt FC,La Liga,1908,Algeria,81598,Mike Castaneda III
+75,Avilastad FC,Premier League,1918,Wallis and Futuna,49589,Jeremy Sexton
+76,North Timothy FC,Bundesliga,1938,United States Virgin Islands,41082,Makayla Ibarra
+77,Blairside FC,Bundesliga,1952,Saint Lucia,39695,Joseph Watkins
+78,Gregoryborough FC,Premier League,1912,Lithuania,36148,Joel Kim
+79,New Richardville FC,La Liga,1947,Lebanon,54957,Anthony Davis
+80,Wilkinsview FC,Premier League,1943,Germany,24862,Caroline Miller
+81,East Jeffrey FC,La Liga,1958,Czech Republic,11747,Stanley Lawrence
+82,Port John FC,Ligue 1,1913,Armenia,37627,Brandon Jones
+83,South Jenny FC,Bundesliga,1934,Greenland,40608,Phillip Davis
+84,West Maureenmouth FC,Ligue 1,1931,Puerto Rico,47597,Melissa Jones
+85,East Christina FC,La Liga,1943,Thailand,40572,Jennifer Bruce
+86,New Robertberg FC,Bundesliga,1936,Oman,27116,Rachael Dawson
+87,Gomezberg FC,Bundesliga,2007,French Guiana,57258,Amy Smith
+88,Michelleland FC,Ligue 1,2016,Saudi Arabia,83609,Austin Hawkins
+89,Lake Adam FC,Bundesliga,1948,Turkmenistan,48099,Lisa Robertson
+90,Port Laura FC,Serie A,1979,Burkina Faso,32642,Rebecca Carpenter
+91,New Emily FC,Bundesliga,1986,Bosnia and Herzegovina,34177,Scott Wilson
+92,West Kaitlynberg FC,Serie A,1984,Cayman Islands,12652,Patricia Hernandez
+93,Lake Charles FC,Bundesliga,1977,Solomon Islands,28779,Heather Scott
+94,Anthonyhaven FC,La Liga,2000,Netherlands Antilles,69068,Jordan Rose
+95,Laraside FC,Ligue 1,1982,Gambia,68695,Richard Hawkins
+96,South Paul FC,Serie A,1980,Cayman Islands,48787,Christine Montgomery
+97,Krausebury FC,Ligue 1,1963,Venezuela,14203,Hayden West
+98,Lake Jackville FC,La Liga,1978,Greenland,17526,Jodi Boyle
+99,South Jonathonhaven FC,Premier League,1942,Antarctica (the territory South of 60 deg S),82522,Joseph Stuart
+100,Phillipmouth FC,Bundesliga,1992,Bahrain,75411,Jeremy Byrd
+101,New Donald FC,La Liga,1968,Antigua and Barbuda,37163,Darrell Williams
+102,Nicoleton FC,Bundesliga,2014,Libyan Arab Jamahiriya,33063,Donna Gallegos
+103,East Anthony FC,Serie A,1887,Martinique,12825,Jennifer Martin
+104,Petersonhaven FC,Premier League,1921,Swaziland,69266,Tina Robertson
+105,Chrisstad FC,Serie A,1894,Samoa,35250,Jillian Wright
+106,Bryanshire FC,La Liga,1919,Bouvet Island (Bouvetoya),60090,James Hines
+107,East Michaelborough FC,Premier League,1971,United States Minor Outlying Islands,47023,Deborah Simmons
+108,Port Michelleside FC,Bundesliga,1930,Mali,62230,Ann Ramirez
+109,Sandraborough FC,Ligue 1,1983,New Caledonia,55452,Shannon Brown
+110,Port Austin FC,Bundesliga,1943,El Salvador,59834,John Ray
+111,Patrickview FC,La Liga,1994,French Guiana,65945,Samuel Lester
+112,South Chase FC,Premier League,1897,Poland,27371,Joseph Mcguire
+113,Port Sherryfort FC,La Liga,2003,Kuwait,56848,Emily Horne
+114,Peterberg FC,Premier League,1949,Guadeloupe,79148,Justin Castillo
+115,East Melissashire FC,Premier League,1928,Taiwan,19811,Robin Hudson
+116,Joshuaton FC,Serie A,1981,Pakistan,65642,William Villanueva
+117,Philiptown FC,Premier League,2003,Lao People's Democratic Republic,62769,John Cannon
+118,West Timothy FC,Ligue 1,1907,Bhutan,77585,Jeff Donaldson
+119,New Ashley FC,Bundesliga,1882,Aruba,86038,Jennifer Cruz
+120,Jonathanside FC,Serie A,1880,Zambia,61385,Joanna Moreno
+121,Port Frankshire FC,Serie A,1984,Kiribati,58821,Craig Kemp
+122,Shahville FC,Ligue 1,1944,Dominican Republic,41915,Mrs. Tina Cowan DVM
+123,North Sophia FC,Serie A,1987,Armenia,51083,Ruth Fisher
+124,Brendaville FC,Bundesliga,1948,Niue,37612,Alexander Garcia
+125,Lake James FC,Bundesliga,1928,Western Sahara,30119,Bradley Bailey
+126,New Lauraside FC,Ligue 1,1926,Grenada,53648,Colleen Young
+127,Smithville FC,Serie A,1939,Norfolk Island,47352,Sarah Martin
+128,Hardinborough FC,Bundesliga,1886,Honduras,25970,Tiffany Mercado
+129,West Waltershire FC,Bundesliga,2001,Serbia,53216,Kristopher Ellis
+130,Loweshire FC,Premier League,2014,Cayman Islands,19074,Joe Davies
+131,West Maryland FC,Serie A,1947,Estonia,15929,William Morales
+132,Lake Christophertown FC,Ligue 1,1998,Trinidad and Tobago,53590,Melissa Hurley
+133,Darinstad FC,Serie A,2007,Jordan,23968,Nicole Smith
+134,Simmonsfort FC,La Liga,1946,Bahrain,30677,Joseph Crawford
+135,Lake Rebecca FC,La Liga,2016,Greece,48405,Larry Lawson
+136,North Robin FC,Serie A,1978,Guadeloupe,20511,Jamie Miller
+137,New Kevinport FC,La Liga,2018,Zambia,55272,David Bell
+138,Davisville FC,Serie A,2011,Barbados,13374,Karen Allen
+139,North Donna FC,Serie A,1935,Morocco,55544,Jeffrey Collier
+140,Matthewsberg FC,Premier League,1932,Namibia,51167,Jose Fleming
+141,West Eric FC,Bundesliga,1891,Tanzania,26879,Kristen Santos
+142,West Matthew FC,Bundesliga,1886,China,80047,Erika Booker
+143,Jeffreyfort FC,Serie A,1882,Uganda,76208,Benjamin Horton
+144,East Tinaburgh FC,La Liga,1913,Sao Tome and Principe,43314,Andrew Mitchell
+145,Jacksonchester FC,Bundesliga,1915,Guinea,70959,John Garcia
+146,Port Keithberg FC,Ligue 1,1983,Antigua and Barbuda,41154,Jacob West
+147,New Erika FC,La Liga,1915,Guadeloupe,53254,Dr. Justin Anderson DDS
+148,Welchchester FC,Premier League,2007,Togo,38525,Juan Estes
+149,Nathanville FC,La Liga,1947,United States Virgin Islands,77405,Neil Patel
+150,Geraldstad FC,La Liga,1917,Isle of Man,20156,Megan Williams
+151,North Melissashire FC,Premier League,1999,Paraguay,87811,Sarah Rhodes
+152,Robertberg FC,Premier League,1923,Guyana,42066,Heather Lane
+153,Ashleyfurt FC,Ligue 1,1884,Egypt,21070,John Gilbert
+154,New Karenmouth FC,Serie A,2016,Gibraltar,74776,Stephanie Rodriguez
+155,New Amber FC,Serie A,1907,Paraguay,63224,Vanessa Hernandez
+156,Vincentburgh FC,Premier League,1995,Kiribati,38931,Mr. Christopher Jones MD
+157,Jenniferland FC,Bundesliga,1942,Brazil,20080,Dr. Bryan Hall Jr.
+158,Westland FC,Ligue 1,1968,Libyan Arab Jamahiriya,69456,Theresa Villegas
+159,West Michaelside FC,Serie A,2010,Western Sahara,82756,Lindsay Thomas MD
+160,Amandaview FC,Bundesliga,1923,Hungary,89522,Joshua Wallace
+161,North Christinaland FC,Bundesliga,1967,Malawi,31745,Cody Wilson
+162,East Maria FC,Serie A,2000,Angola,69062,Walter Rodriguez
+163,Port Shelleyton FC,Ligue 1,1959,Italy,62262,Harold Edwards
+164,Carterchester FC,Ligue 1,1956,Australia,44760,Lauren Jones
+165,Hendersonhaven FC,Premier League,2007,Comoros,62197,Melinda Hoover
+166,Kenthaven FC,Serie A,2013,Nauru,58752,Chelsea Caldwell
+167,Carneyville FC,Serie A,1904,Kenya,82418,Stephanie Lynch
+168,Jerryton FC,La Liga,1982,Botswana,16882,Kelly Wood
+169,Jonesmouth FC,La Liga,1973,Norway,66073,Joshua Johnson
+170,South Kevinfurt FC,Premier League,1951,Wallis and Futuna,33509,Dennis Phillips
+171,East Katherine FC,La Liga,2000,Hong Kong,58419,Tracy Perry
+172,North Scott FC,Premier League,1990,Saint Lucia,57227,Kerry Jimenez
+173,Jasonborough FC,La Liga,1939,French Southern Territories,17627,Patricia Craig
+174,Lake Angela FC,Ligue 1,1932,Paraguay,27431,Jason Brooks
+175,Andersonhaven FC,Serie A,1991,Nigeria,13645,Jesse Duran
+176,Millerstad FC,Premier League,1976,Belize,76515,Robin Hall
+177,Christinaland FC,Premier League,1887,Canada,63200,Stephanie Schwartz
+178,South Renee FC,Premier League,1918,Serbia,80073,Regina Wilson
+179,Robertfort FC,La Liga,1883,Tuvalu,72964,Kimberly Rivera
+180,Lewisbury FC,Premier League,1881,Togo,59643,Caitlin Alvarez
+181,Lake Jeanne FC,La Liga,1900,Turks and Caicos Islands,34486,Christie Ryan
+182,South Stephenside FC,Serie A,1970,Rwanda,43551,Ryan Phillips
+183,Nicholasshire FC,Bundesliga,1924,Chile,57602,Terri Barker
+184,Gonzalezburgh FC,Serie A,1883,Jordan,26810,Wayne Lambert
+185,East Breanna FC,Ligue 1,1921,Mayotte,64022,Heather Thomas MD
+186,Dodsonton FC,Bundesliga,1941,Qatar,42443,Dylan Fields
+187,Wrightbury FC,La Liga,1881,Norway,55387,Daniel Chaney
+188,Jacksonport FC,Bundesliga,1998,Saint Lucia,30053,Rhonda Bates
+189,Gonzalezville FC,Ligue 1,1930,Ireland,69392,Destiny Young
+190,Hammondport FC,La Liga,1887,Rwanda,43938,Amber Taylor
+191,Banksside FC,La Liga,2007,Venezuela,10091,Cheryl Salinas
+192,North Juan FC,Bundesliga,1941,Portugal,50671,Marc Weber
+193,East Joshuastad FC,Premier League,1910,Greenland,40705,Courtney Hernandez
+194,East Vanessa FC,Ligue 1,1908,Indonesia,33983,Shelby Morris
+195,North Chad FC,La Liga,1924,Micronesia,11737,Tiffany Fuller
+196,West Peterchester FC,Bundesliga,1959,Chile,42579,Jessica Wilson
+197,Murphyshire FC,Ligue 1,2020,Indonesia,63108,Douglas Moss
+198,Johnsonmouth FC,Bundesliga,1948,Uruguay,48876,William Vaughn
+199,North Sally FC,Bundesliga,1926,Chad,27027,Adam Poole
+200,North James FC,La Liga,1922,Yemen,15198,Summer Craig

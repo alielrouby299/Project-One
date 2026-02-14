@@ -1,0 +1,390 @@
+Dashboard 1
+
+📊 Dashboard Documentation
+Teams and Players Performance Overview
+Dashboard Objective
+
+This dashboard provides a high-level analytical overview of teams and players performance across multiple dimensions, including match outcomes, player contribution, disciplinary actions, contracts, and demographics.
+It is designed to support strategic decision-making for performance analysis, squad planning, and league comparison.
+
+🔹 Key KPIs Displayed
+
+Total Goals: 51K
+
+Total Assists: 50K
+
+Total Players: 8,000
+
+Home Wins: 5,280
+
+Away Wins: 5,202
+
+Draws: 1,518
+
+These KPIs provide an immediate snapshot of overall competition intensity and balance.
+
+🔹 Visual Components Overview
+1. Draws by Exciting Match (Donut Chart)
+
+Shows the proportion of draws occurring in exciting vs non-exciting matches.
+
+2. Total Matches by Year (Line Chart)
+
+Illustrates match volume trends across seasons, highlighting growth and decline periods.
+
+3. Young Players by Contract Status (Treemap)
+
+Breaks down young players’ contract states (Active, Expired, Final Year).
+
+4. Expired Contracts by Age Group (Horizontal Bar Chart)
+
+Analyzes which age groups are most affected by expired contracts.
+
+5. Total Red Cards by League (Clustered Bar Chart)
+
+Compares disciplinary intensity across leagues.
+
+🔹 Interactive Filters (Slicers)
+
+Age Group
+
+League
+
+Injury Risk
+
+Exciting Match Status
+
+These filters enable dynamic analysis and tailored insights per user preference.
+
+📈 Key Insights
+1️⃣ Competitive Balance
+
+Home wins (5,280) and away wins (5,202) are nearly equal
+
+Indicates strong competitive balance and minimal home-field dominance
+
+📌 Insight: The league structure promotes fairness and unpredictability.
+
+2️⃣ Match Excitement vs Draws
+
+~64% of draws occurred in non-exciting matches
+
+Only ~36% of draws are considered exciting
+
+📌 Insight: Most draws lack offensive intensity, indicating tactical conservatism.
+
+3️⃣ Match Volume Trend
+
+Sharp increase from 2020 to 2021
+
+Stable peak around 2022–2023
+
+Noticeable decline after 2024
+
+📌 Insight: Possible scheduling changes, league restructuring, or external disruptions.
+
+4️⃣ Contract Risk Among Young Players
+
+Majority of young players have active contracts
+
+However, a significant portion are in final year or expired status
+
+📌 Insight: Risk of talent loss if renewals are not prioritized.
+
+5️⃣ Expired Contracts by Age Group
+
+Prime and Senior players show the highest number of expired contracts
+
+Young players have the lowest expiration rate
+
+📌 Insight: Clubs may be intentionally releasing older players to refresh squads.
+
+6️⃣ Disciplinary Trends by League
+
+Bundesliga and La Liga have the highest red card counts
+
+Premier League shows relatively lower disciplinary issues
+
+📌 Insight: Differences in refereeing style or tactical aggression between leagues.
+
+
+- Final Evaluation
+
+This dashboard successfully combines:
+Performance analytics
+Player lifecycle management
+League-level comparison
+Strong visual storytelling
+It reflects a well-balanced blend of analytics, design, and decision support.
+---------------------------------------------------------------------------------------------------------------------------------
+
+Dashboard 2
+
+# Football Performance Analytical Dashboard
+
+
+# Project Overview
+
+This project presents a comprehensive **Football Performance Analytical Dashboard** designed to explore, analyze, and visualize football data from multiple perspectives. The main goal was not only to extract meaningful insights from the dataset, but also to practice and master a wide range of data visualization techniques, KPIs, and interactive features.
+
+The dashboard focuses on clarity, usability, and visual appeal, ensuring that insights are easy to understand for different types of users, regardless of their analytical background.
+
+
+
+# Key Performance Indicators (KPIs)
+
+The dashboard includes a complete set of KPIs that summarize the dataset at a high level, such as:
+
+* Total Matches
+* Total Players
+* Total Goals
+* Total Assists
+* Total Yellow Cards
+* Total Red Cards
+
+These KPIs provide a quick snapshot of overall football performance and activity.
+
+🔹 Insight
+
+The dataset includes 12K total matches, 8,000 players, and over 51K total goals, indicating a large and reliable dataset for performance analysis.
+
+Assists (50K) are very close to Goals (51K), which highlights strong team-based play and structured attacking systems.
+
+Home Wins (5,280) slightly exceed Away Wins (5,202), confirming the home advantage effect, though the difference is relatively small.
+
+
+# Data Visualizations
+
+To fully explore the dataset, multiple visualization types were implemented and tested, including:
+
+* Pie & Donut Charts : Used to represent proportional distributions such as stadium categories, league capacity, and contributions by league.
+
+* Stacked Bar Charts : Applied to compare grouped metrics like home vs. away performance across different match results.
+
+* Clustered Bar Charts : Used to compare leagues and teams side by side across key metrics.
+
+* Line Charts : Implemented to track trends over time, such as goals scored per year.
+
+* Treemap Visuals : Used to show hierarchical relationships and contributions across leagues.
+
+Each chart type was carefully selected based on the nature of the data and the insight being communicated.
+
+
+🔹 Insight
+
+Bundesliga and La Liga show the highest contributions in goals, assists, and disciplinary records.
+
+Premier League has slightly lower red card counts compared to Bundesliga, suggesting better discipline or stricter tactical control.
+
+Stadium capacity distribution is relatively balanced across leagues, but World Class and Major Stadiums dominate attendance potential.
+
+World Class and Major Stadiums account for the largest share of total stadium capacity.
+
+Medium and Small Stadiums contribute less capacity but still host a significant number of matches.
+
+Higher-capacity stadiums correlate with higher match excitement and fan engagement.
+
+Prime and Senior age groups represent the highest number of expired contracts.
+
+Young players have the lowest number of expired contracts, indicating longer-term planning for youth.
+
+Most young players are still under active contracts, showing strong youth retention strategies.
+
+A large percentage of matches are classified as Exciting Matches, indicating competitive balance.
+
+Total matches peaked around 2023–2024, followed by a slight decline in 2025.
+
+Goal trends show consistent attacking output, with minor seasonal fluctuations.
+
+Bundesliga records the highest red card count, followed by La Liga.
+
+Injury risk filters show that medium and high-risk players are still actively participating in matches.
+
+Yellow cards (20K) significantly exceed red cards (9,931), indicating aggressive but controlled playstyles.
+
+The dashboards successfully combine KPIs, trends, distributions, and filters into a cohesive analytical story.
+
+Multiple dashboards with different color themes improve user engagement and accessibility.
+
+Filters allow stakeholders to explore scenarios dynamically by league, age group, risk level, and match excitement.
+
+
+# Filters & Interactivity
+
+A full set of interactive filters was added to allow dynamic exploration of the data, including:
+
+* Match excitement level
+* Weather impact
+* League-based filtering
+
+These filters enable users to drill down into specific scenarios and instantly see how metrics and visuals respond.
+
+
+
+# Dashboard Design Approach
+
+Three different dashboards were created using the same dataset:
+
+* Each dashboard varies in **layout, colors, and visual styles**
+* This approach was intentional to reflect different user preferences and visual tastes
+* It also served as hands-on training in layout design, color theory, and visual consistency
+
+Choosing the right colors, chart combinations, and layouts was one of the biggest challenges of the project and required significant experimentation and refinement.
+
+
+
+# Outcome
+
+Although more dashboards could have been created, the project was intentionally limited to three well-polished dashboards. This ensured:
+
+* High visual quality
+* Clear storytelling
+* Strong analytical structure
+
+After extensive effort, iteration, and patience, the final result is a set of dashboards that are both visually engaging and analytically meaningful. The outcome reflects real-world dashboard design challenges and demonstrates strong practical skills in data analysis and visualization.
+
+
+
+- Final Note
+
+This project represents a complete end-to-end analytical experience, from KPI design and chart selection to interactivity and visual storytelling. It is built to be explored, evaluated, and enjoyed by anyone interested in football analytics or data visualization.
+
+
+- Final Business Value Summary
+
+This analysis enables stakeholders to:
+Optimize player contracts and squad planning
+Improve league discipline and match quality
+Maximize stadium utilization and revenue
+Enhance competitive balance and fan engagement
+
+-----------------------------------------------------------------------------------
+
+Dashboard 3
+
+📘 Dashboard Documentation
+
+Comprehensive Football Analytics Dashboard
+
+📌 Purpose
+
+This dashboard provides a comprehensive analytical overview of football performance, focusing on:
+Team and league performance
+Player contribution and demographics
+Match excitement and outcomes
+Attendance and revenue indicators
+Contract status and squad sustainability
+It is designed to support data-driven decision-making for clubs, league managers, analysts, and stakeholders.
+
+
+📊 Key KPIs Overview
+
+Total Contributions: 100K
+
+Total Goals: 51K
+
+Total Assists: 50K
+
+Total Matches: 12K
+
+Total Players: 8,000
+
+Average Player Age: 29.09
+
+These KPIs summarize the overall scale, competitiveness, and maturity of the dataset.
+
+
+🎛 Filters & Interactivity
+
+League (Bundesliga, La Liga, Serie A, Ligue 1, Premier League)
+
+Match Excitement (Yes / No)
+
+Stadium Level (Development / Professional / Elite)
+
+These filters allow dynamic exploration across leagues, stadium quality, and match intensity.
+
+
+📈 Visual Sections Covered
+
+Goals by League
+
+Attendance by Goals Category & Match Excitement
+
+Away Score Distribution by Match Result
+
+Young Players Contract Status
+
+Ticket Price Trend Over Time
+
+
+🔍 Key Insights
+
+1️⃣ League Performance Insights
+
+🔹 Insight
+
+Bundesliga leads in total goals, followed closely by La Liga.
+
+Premier League records comparatively lower goal totals in this dataset.
+
+Goal distribution suggests stronger attacking output in Bundesliga and La Liga.
+
+
+
+2️⃣ Player Demographics & Squad Stability
+
+🔹 Insight
+
+The average player age is 29.09, indicating squads are mostly in their prime years.
+
+Young players are largely under active contracts, with fewer expired contracts.
+
+Expired and final-year contracts are concentrated in specific youth segments.
+
+
+
+3️⃣ Match Excitement & Attendance
+
+🔹 Insight
+
+Matches classified as Exciting generate higher total attendance than non-exciting matches.
+
+High-scoring matches attract the largest share of attendance (over 55%).
+
+Low-scoring matches contribute significantly less to fan turnout.
+
+
+
+
+4️⃣ Match Result & Scoring Behavior
+
+🔹 Insight
+
+The majority of away goals occur during Away Wins, not draws.
+
+Away teams contribute less scoring during draws, indicating defensive gameplay.
+
+This highlights a high-risk, high-reward strategy in away victories.
+
+
+
+
+5️⃣ Ticket Price & Revenue Trends
+
+🔹 Insight
+
+Ticket prices peaked around 2022–2024, followed by a slight decline in 2025.
+
+Revenue trends appear sensitive to match volume and excitement levels.
+
+
+
+6️⃣ Stadium Level Impact
+
+🔹 Insight
+
+Elite and Professional stadiums are associated with higher attendance and excitement.
+
+Development-level stadiums contribute less to fan engagement.
+

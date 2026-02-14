@@ -1,0 +1,158 @@
+Data Cleaning Process (Power Query)
+Overview
+
+
+The dataset contained several data quality issues such as incorrect data types, inconsistent values, special characters, and missing values.
+All cleaning and transformation steps were performed using Power Query.
+
+
+1. Matches Table
+
+Data Type Corrections
+Changed the data type of the following columns from Text to Whole Number:
+
+-Match_ID
+-Home_Team_ID
+-Away_Team_ID
+
+(Data type was changed directly from the column filter options)
+
+Changed the data type of the Date column:
+From Text to Date/Time
+
+
+-Referee Column Cleaning
+The Referee column contained unnecessary special characters.
+Removed invalid symbols using Replace Values, such as:
+(~ , ! , @ , # , $ , % , * , ? , &)
+
+
+-Weather Column Standardization
+The Weather column had inconsistent text casing (uppercase and lowercase variations for the same values).
+
+Applied the following formatting steps:
+Uppercase Text
+Capitalize Each Word
+This ensured consistent text formatting across all rows.
+
+
+-Play_off Column Normalization
+The Play_off column had multiple representations for the same meaning.
+
+Standardized the values into only two categories using Replace Values:
+
+Original Value  :  New Value
+
+0               :  No
+1               :  Yes
+False           :  No
+True            :  Yes
+Y               :  Yes
+N                           :    No
+
+----------------------------------------------------------
+
+2. Player_Performance Table
+
+The table was reviewed and found to be clean and consistent.
+No errors or transformations were required.
+------------------------------------------------------------
+
+3. Player_Info Table
+
+
+-Name Column Cleaning
+The Name column contained unnecessary special characters.
+
+Removed invalid symbols using Replace Values, such as:
+
+(~ , ! , @ , # , $ , % , * , ? , &)
+
+
+-Age Column – Missing Values Handling
+
+The Age column contained missing values.
+
+Calculated the average age of all existing values:
+Average Age = 28
+Replaced missing values with the calculated average to preserve the dataset size.
+
+
+-Nationality Column Cleaning
+
+Some nationality values contained extra text inside parentheses.
+
+Applied Extract Text Before Delimiter using: " ( "
+This kept the correct nationality value and removed unnecessary text.
+After extraction, remaining null values were filtered out and removed.
+
+
+-Injury_Status Column Standardization
+
+The Injury_Status column had many different values with the same meaning.
+
+All values were unified into three standard categories using Replace Values:
+Final Categories
+
+Healthy
+
+Injured
+
+Under Review
+
+Original Value	:  Standardized Value
+
+Yes             :	Injured
+No	        :       Healthy
+0	        :       Healthy
+1	        :       Injured
+Available	:       Healthy
+Unavailable	:       Injured
+False	        :       Healthy
+True	        :       Injured
+Fit	        :       Healthy
+Unfit	        :       Injured
+Healthy To Play	:       Healthy
+Not Healthy	:       Injured
+Not Injured	:       Healthy
+Unhealthy	:       Injured
+Y	        :       Injured
+N	        :       Healthy
+Maybe	        :       Under Review
+N/A	        :       Under Review
+Tbd	        :       Under Review
+Pending 	:       Under Review
+Unknown	        :       Under Review
+
+--------------------------------------------------------
+4. Teams Table
+
+-Team_ID Column
+Changed data type from Text to Whole Number.
+
+Text Cleaning
+The following columns contained unnecessary special characters:
+
+-Team_Name
+
+-Country
+
+-League
+
+-Coach_Name
+
+Removed invalid symbols using Replace Values, such as:
+
+(~ , ! , @ , # , $ , % , * , ? , &)
+
+
+-Country Column Formatting
+Applied Capitalize Each Word to standardize country names.
+------------------------------------------------------------------------------
+# Conclusion
+
+After completing these steps, the dataset became:
+Consistent in data types
+Free from unnecessary symbols
+Standardized in categories and text formatting
+Ready for analysis and modeling

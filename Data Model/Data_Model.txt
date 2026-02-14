@@ -1,0 +1,967 @@
+📊 Data Model Relationships Documentation
+Overview
+
+This data model is designed to support football match and player performance analysis using a relational star-schema approach.
+The model ensures data integrity, scalability, and efficient analytical querying.
+
+The model consists of four main tables:
+
+Teams
+Matches
+Player_info
+Player_Performance
+
+
+Tables Description
+1. Teams (Dimension Table)
+
+Contains static information about football teams.
+
+Primary Key
+Team_ID
+
+Key Attributes
+Team_Name
+League
+Country
+Founded_Year
+Stadium_Capacity
+Coach_Name
+
+This table acts as a master reference for teams across the entire model.
+
+
+2. Matches (Fact Table)
+
+Stores match-level data including scores and match context.
+
+Primary Key
+Match_ID
+
+Foreign Keys
+Home_Team_ID → Teams.Team_ID
+Away_Team_ID → Teams.Team_ID
+
+Key Attributes
+Date
+Stadium
+Attendance
+Home_Score
+Away_Score
+Referee
+Weather
+Ticket_Price
+Is_Playoff
+Total_Goals
+
+Each record represents one football match.
+
+
+3. Player_info (Dimension Table)
+
+Contains personal and contractual information about players.
+
+Primary Key
+Player_ID
+
+Foreign Key
+Team_ID → Teams.Team_ID
+
+Key Attributes
+Name
+Age
+Nationality
+Height (cm)
+Weight (kg)
+Injury_Status
+Contract_End_Year
+Height_Category
+
+This table defines player identity and team affiliation.
+
+
+4. Player_Performance (Fact Table)
+
+Stores performance metrics for each player in each match.
+
+Composite Relationship Keys
+Player_ID → Player_info.Player_ID
+Match_ID → Matches.Match_ID
+
+Key Metrics
+Minutes_Played
+Goals
+Assists
+Yellow_Cards
+Red_Cards
+Passes_Completed
+Distance_Covered
+Rating (1–10)
+
+Each row represents a single player’s performance in a specific match.
+
+Relationships Explanation
+1. Teams → Matches
+
+*One-to-Many (1 :m)
+
+A single team can participate in many matches.
+
+Implemented twice:
+
+Teams.Team_ID → Matches.Home_Team_ID
+Teams.Team_ID → Matches.Away_Team_ID
+
+This design allows correct identification of home and away teams in each match.
+
+2. Teams → Player_info
+
+*One-to-Many (1 :m)
+
+A team can have multiple players.
+
+Each player belongs to exactly one team at a time.
+
+Relationship
+
+Teams.Team_ID → Player_info.Team_ID
+
+3. Player_info → Player_Performance
+
+*One-to-Many (1 :m)
+
+A player can have multiple performance records across different matches.
+
+Relationship
+
+Player_info.Player_ID → Player_Performance.Player_ID
+
+4. Matches → Player_Performance
+
+*One-to-Many (1 :m)
+
+A single match includes performance records for many players.
+
+Relationship
+
+Matches.Match_ID → Player_Performance.Match_ID
+
+Model Design Rationale
+
+The model follows a Fact–Dimension structure:
+
+Dimension tables: Teams, Player_info
+
+Fact tables: Matches, Player_Performance
+
+This design:
+
+Prevents data duplication
+
+Improves query performance
+
+Supports advanced analytics (KPIs, trends, comparisons)
+
+The Player_Performance table acts as a bridge fact table, connecting players and matches.
+
+Use Cases Supported
+
+Team performance analysis
+
+Player performance comparison
+
+Match outcome analysis
+
+League and country-level insights
+
+Home vs Away statistics
+
+Player contribution per match or season
+
+
+Conclusion
+
+This data model provides a clean, scalable, and analytics-ready foundation for football data analysis, ensuring clear relationships between teams, players, matches, and performance metrics.
+---------------------------------------------------------------------------------------------
+📊 Matches Table – Calculated Columns & Measures Documentation
+Table: Matches
+
+The Matches table represents match-level data and serves as a fact table in the data model.
+Several calculated columns and measures were created to enrich analysis and support business insights.
+
+
+🔹 Calculated Columns (Calculated Fields)
+
+1. Total_Goals
+
+Purpose: Calculate the total number of goals scored in a match.
+
+Total_Goals = [Home_Score] + [Away_Score]
+
+
+2. Goal_Difference
+
+Purpose: Measure the goal difference between home and away teams.
+
+Goal_Difference = [Home_Score] - [Away_Score]
+
+
+3. Match_Result
+
+Purpose: Identify the match outcome.
+
+Match_Result =
+IF (
+    [Home_Score] > [Away_Score], "Home Win",
+    IF (
+        [Home_Score] < [Away_Score], "Away Win",
+        "Draw"
+    )
+)
+
+
+4. Goal_Category
+
+Purpose: Classify matches based on total goals scored.
+
+Goal_Category =
+IF (
+    [Total_Goals] >= 7, "High Score",
+    IF (
+        [Total_Goals] >= 4, "Medium Score",
+        "Low Score"
+    )
+)
+
+
+5. Exciting_Match
+
+Purpose: Identify exciting matches based on high goals and close score difference.
+
+Exciting_Match =
+IF (
+    [Total_Goals] >= 5 && ABS([Goal_Difference]) <= 2,
+    "Yes",
+    "No"
+)
+
+
+6. Revenue
+
+Purpose: Calculate total match revenue based on attendance and ticket price.
+
+Revenue = [Attendance] * 'Matches'[Ticket_Price]
+
+
+7. Weather_Impact
+
+Purpose: Categorize weather conditions based on their impact on the match.
+
+Weather_Impact =
+IF (
+    [Weather] = "Rainy" || [Weather] = "Snow",
+    "Adverse",
+    "Normal"
+)
+
+
+8. Date_Year
+
+Purpose: Extract year from match date.
+
+Date_Year = FORMAT([Date], "YYYY")
+
+
+9. Date_Month_Index
+
+Purpose: Extract numeric month index for sorting purposes.
+
+Date_Month_Index = FORMAT([Date], "MM")
+
+
+10. Date_Month
+
+Purpose: Extract month name for reporting.
+
+Date_Month = FORMAT([Date], "MMM")
+
+
+🔹 Measures
+
+1. Total_Goals_Scored
+
+Purpose: Total goals scored across all matches.
+
+Total_Goals_Scored = SUM('Matches'[Total_Goals])
+
+
+2. Total_Matches
+
+Purpose: Count total number of matches.
+
+Total_Matches = COUNTROWS('Matches')
+
+
+3. Average_Goals_Per_Match
+
+Purpose: Calculate average goals per match.
+
+Average_Goals_Per_Match = AVERAGE('Matches'[Total_Goals])
+
+4. Total_Attendance
+
+Purpose: Total attendance across all matches.
+
+Total_Attendance = SUM('Matches'[Attendance])
+
+
+5. Average_Attendance
+
+Purpose: Average attendance per match.
+
+Average_Attendance = AVERAGE('Matches'[Attendance])
+
+
+6. Total_Draws
+
+Purpose: Count matches that ended in a draw.
+
+Total_Draws =
+CALCULATE (
+    [Total_Matches],
+    'Matches'[Match_Result] = "Draw"
+)
+
+
+7. Total_Home_Wins
+
+Purpose: Count matches won by home teams.
+
+Total_Home_Wins =
+CALCULATE (
+    [Total_Matches],
+    'Matches'[Match_Result] = "Home Win"
+)
+
+
+8. Total_Away_Wins
+
+Purpose: Count matches won by away teams.
+
+Total_Away_Wins =
+CALCULATE (
+    [Total_Matches],
+    'Matches'[Match_Result] = "Away Win"
+)
+
+
+9. Win_Percentage
+
+Purpose: Calculate percentage of matches that ended with a win (home or away).
+
+Win_Percentage =
+DIVIDE (
+    [Total_Home_Wins] + [Total_Away_Wins],
+    [Total_Matches]
+)
+
+
+10. Total_Adverse_Weather_Matches
+
+Purpose: Count matches played under adverse weather conditions.
+
+Total_Adverse_Weather_Matches =
+CALCULATE (
+    [Total_Matches],
+    'Matches'[Weather_Impact] = "Adverse"
+)
+
+
+11. Total_Sunny_Matches
+
+Purpose: Count matches played in sunny weather.
+
+Total_Sunny_Matches =
+CALCULATE (
+    [Total_Matches],
+    'Matches'[Weather] = "Sunny"
+)
+
+
+12. Total_Rainy_Matches
+
+Purpose: Count matches played in rainy weather.
+
+Total_Rainy_Matches =
+CALCULATE (
+    [Total_Matches],
+    'Matches'[Weather] = "Rainy"
+)
+
+
+13. Total_Playoff_Matches
+
+Purpose: Count playoff matches.
+
+Total_Playoff_Matches =
+CALCULATE (
+    [Total_Matches],
+    'Matches'[Is_Playoff] = TRUE()
+)
+
+
+14. Total_Regular_Matches
+
+Purpose: Count non-playoff matches.
+
+Total_Regular_Matches =
+CALCULATE (
+    [Total_Matches],
+    'Matches'[Is_Playoff] = FALSE()
+)
+
+
+15. Playoff_Goals_Rate
+
+Purpose: Average goals per playoff match.
+
+Playoff_Goals_Rate =
+CALCULATE (
+    [Average_Goals_Per_Match],
+    'Matches'[Is_Playoff] = TRUE()
+)
+
+
+16. Total_High_Scoring_Matches
+
+Purpose: Count matches with high goal scoring.
+
+Total_High_Scoring_Matches =
+CALCULATE (
+    [Total_Matches],
+    'Matches'[Goal_Category] = "High Score"
+)
+
+
+17. Total_Exciting_Matches
+
+Purpose: Count exciting matches.
+
+Total_Exciting_Matches =
+CALCULATE (
+    [Total_Matches],
+    'Matches'[Exciting_Match] = "Yes"
+)
+
+
+18. Total_Close_Matches
+
+Purpose: Count matches decided by one goal or less.
+
+Total_Close_Matches =
+CALCULATE (
+    [Total_Matches],
+    ABS('Matches'[Goal_Difference]) <= 1
+)
+
+✅ Summary
+
+The calculated columns enhance row-level context, while measures provide aggregated insights suitable for dashboards, KPIs, and advanced analytics.
+--------------------------------------------------------------------------------------------
+
+🧍 Player_Performance Table – Calculated Columns & Measures Documentation
+Table: Player_Performance
+
+The Player_Performance table contains match-level performance statistics for each player.
+This table acts as a fact table that enables detailed analysis of individual player contributions during matches.
+
+
+🔹 Calculated Columns (Calculated Fields)
+
+1. Passes_Per_Minute
+
+Purpose: Measure player passing efficiency based on minutes played.
+
+Passes_Per_Minute =
+Player_Performance[Passes_Completed]
+    / Player_Performance[Minutes_Played]
+
+
+2. Goal_Contribution
+
+Purpose: Calculate total direct goal involvement by a player.
+
+Goal_Contribution =
+Player_Performance[Goals]
+    + Player_Performance[Assists]
+
+
+3. Minutes_Per_Goal
+
+Purpose: Measure scoring efficiency by calculating minutes required per goal.
+
+Minutes_Per_Goal =
+IF (
+    [Goals] > 0,
+    Player_Performance[Minutes_Played]
+        / Player_Performance[Goals],
+    0
+)
+
+
+🔹 Measures
+
+1. Total_Minutes
+
+Purpose: Total minutes played by all players.
+
+Total_Minutes =
+SUM(Player_Performance[Minutes_Played])
+
+
+2. Total_Goals
+
+Purpose: Total goals scored by players.
+
+Total_Goals =
+SUM(Player_Performance[Goals])
+
+
+3. Total_Assists
+
+Purpose: Total assists provided by players.
+
+Total_Assists =
+SUM(Player_Performance[Assists])
+
+
+4. Total_Yellow_Cards
+
+Purpose: Total yellow cards received by players.
+
+Total_Yellow_Cards =
+SUM(Player_Performance[Yellow_Cards])
+
+
+5. Total_Red_Cards
+
+Purpose: Total red cards received by players.
+
+Total_Red_Cards =
+SUM(Player_Performance[Red_Cards])
+
+
+6. Total_Passes_Completed
+
+Purpose: Total completed passes by all players.
+
+Total_Passes_Completed =
+SUM(Player_Performance[Passes_Completed])
+
+
+7. Total_Distance_Covered
+
+Purpose: Total distance covered by players.
+
+Total_Distance_Covered =
+SUM(Player_Performance[Distance_Covered])
+
+
+8. Total_Contribution
+
+Purpose: Total attacking contribution (goals + assists).
+
+Total_Contribution =
+[Total_Goals] + [Total_Assists]
+
+
+✅ Summary
+
+Calculated Columns are used to evaluate player efficiency at the row level.
+Measures provide aggregated insights across players, matches, and seasons.
+This structure supports advanced KPIs such as top contributors, efficiency rankings, and discipline analysis.
+
+-------------------------------------------------------------------------------------
+🧑 Player_Info Table – Calculated Columns & Measures Documentation
+Table: Player_Info
+
+The Player_Info table contains static and semi-static attributes related to each player, such as physical characteristics, age, nationality, injury status, and contract information.
+This table functions as a dimension table used for segmentation, profiling, and long-term player analysis.
+
+
+🔹 Calculated Columns (Calculated Fields)
+
+1. Height_Category
+
+Purpose: Categorize players based on height.
+
+Height_Category =
+IF (
+    [Height(cm)] > 200, "Very Tall",
+    IF (
+        [Height(cm)] > 185, "Tall",
+        IF (
+            [Height(cm)] > 175, "Average",
+            "Short"
+        )
+    )
+)
+
+
+2. Weight_Category
+
+Purpose: Categorize players based on weight.
+
+Weight_Category =
+IF (
+    [Weight(kg)] >= 90, "Heavy",
+    IF (
+        [Weight(kg)] >= 75, "Medium",
+        "Light"
+    )
+)
+
+
+3. Age_Group
+
+Purpose: Classify players into age-based career stages.
+
+Age_Group =
+IF (
+    [Age] <= 20, "Young",
+    IF (
+        [Age] <= 25, "Young Adult",
+        IF (
+            [Age] <= 30, "Prime",
+            IF (
+                [Age] <= 35, "Veteran",
+                "Senior"
+            )
+        )
+    )
+)
+
+
+4. Contract_Status
+
+Purpose: Determine the current contract status of the player.
+
+Contract_Status =
+IF (
+    YEAR(TODAY()) > [Contract_End_Year], "Expired",
+    IF (
+        [Contract_End_Year] - YEAR(TODAY()) <= 1,
+        "Final Year",
+        "Active"
+    )
+)
+
+
+5. Years_Remaining
+
+Purpose: Calculate remaining contract duration in years.
+
+Years_Remaining =
+[Contract_End_Year] - YEAR(TODAY())
+
+
+6. Injury_Risk
+
+Purpose: Estimate injury risk based on age.
+
+Injury_Risk =
+IF (
+    [Age] > 35, "High Risk",
+    IF (
+        [Age] > 30, "Medium Risk",
+        "Low Risk"
+    )
+)
+
+
+🔹 Measures
+
+1. Total_Players
+
+Purpose: Count total number of players.
+
+Total_Players =
+COUNTROWS('Player_Info')
+
+
+2. Average_Age
+
+Purpose: Calculate the average age of players.
+
+Average_Age =
+AVERAGE('Player_Info'[Age])
+
+
+3. Total_Young_Players
+
+Purpose: Count players aged 22 or younger.
+
+Total_Young_Players =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Age] <= 22
+)
+
+
+4. Total_Prime_Players
+
+Purpose: Count players in their prime age range.
+
+Total_Prime_Players =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Age] <= 30
+)
+
+
+5. Total_Veteran_Players
+
+Purpose: Count players older than 30.
+
+Total_Veteran_Players =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Age] > 30
+)
+
+
+6. Average_Height
+
+Purpose: Calculate the average player height.
+
+Average_Height =
+AVERAGE('Player_Info'[Height(cm)])
+
+
+7. Average_Weight
+
+Purpose: Calculate the average player weight.
+
+Average_Weight =
+AVERAGE('Player_Info'[Weight(kg)])
+
+
+8. Total_Heavy_Players
+
+Purpose: Count players with high body weight.
+
+Total_Heavy_Players =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Weight(kg)] >= 85
+)
+
+
+9. Total_Tall_Players
+
+Purpose: Count players with tall height.
+
+Total_Tall_Players =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Height(cm)] >= 190
+)
+
+
+10. Total_Short_Players
+
+Purpose: Count shorter players.
+
+Total_Short_Players =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Height(cm)] <= 175
+)
+
+
+11. Total_Light_Players
+
+Purpose: Count players with low body weight.
+
+Total_Light_Players =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Weight(kg)] < 70
+)
+
+
+12. Total_Injured_Players
+
+Purpose: Count players currently injured.
+
+Total_Injured_Players =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Injury_Status] = "Injured"
+)
+
+
+13. Total_Expired_Contracts
+
+Purpose: Count players with expired contracts.
+
+Total_Expired_Contracts =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Contract_End_Year] < YEAR(TODAY())
+)
+
+
+14. Total_Final_Year_Contracts
+
+Purpose: Count players in the final year of their contracts.
+
+Total_Final_Year_Contracts =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Years_Remaining] = 1
+)
+
+
+15. Total_Long_Term_Contracts
+
+Purpose: Count players with long-term contracts.
+
+Total_Long_Term_Contracts =
+CALCULATE(
+    [Total_Players],
+    'Player_Info'[Years_Remaining] > 3
+)
+
+
+✅ Summary
+
+Calculated Columns are used to segment players by physical traits, age, injury risk, and contract status.
+Measures provide high-level insights for squad planning, contract management, and risk assessment.
+This table supports strategic decision-making for recruitment and player retention.
+
+--------------------------------------------------------------------------
+🏟️ Teams Table – Calculated Columns & Measures Documentation
+Table: Teams
+
+The Teams table contains club-level master data, including team identity, country, league, founding year, stadium capacity, and coaching information.
+This table acts as a dimension table used to analyze clubs across leagues, countries, and infrastructure scale.
+
+
+🔹 Calculated Columns (Calculated Fields)
+
+1. Team_Category
+
+Purpose: Classify teams based on stadium capacity.
+
+Team_Category =
+IF (
+    [Stadium_Capacity] >= 70000, "World Class",
+    IF (
+        [Stadium_Capacity] >= 50000, "Major Stadium",
+        IF (
+            [Stadium_Capacity] >= 30000, "Medium Stadium",
+            "Small Stadium"
+        )
+    )
+)
+
+
+2. Stadium_Level
+
+Purpose: Determine the competitive infrastructure level of the stadium.
+
+Stadium_Level =
+IF (
+    [Stadium_Capacity] > 60000, "Elite",
+    IF (
+        [Stadium_Capacity] > 45000, "Professional",
+        "Development"
+    )
+)
+
+
+
+🔹 Measures
+
+1. Total_Teams
+
+Purpose: Count the total number of teams.
+
+Total_Teams =
+COUNTROWS('Teams')
+
+
+2. Total_Stadium_Capacity
+
+Purpose: Calculate the total stadium capacity across all teams.
+
+Total_Stadium_Capacity =
+SUM('Teams'[Stadium_Capacity])
+
+
+3. Average_Stadium_Capacity
+
+Purpose: Calculate the average stadium capacity.
+
+Average_Stadium_Capacity =
+AVERAGE('Teams'[Stadium_Capacity])
+
+
+4. Total_Capacity_Per_League
+
+Purpose: Calculate total stadium capacity per league.
+
+Total_Capacity_Per_League =
+CALCULATE(
+    [Total_Stadium_Capacity],
+    ALLEXCEPT('Teams', 'Teams'[League])
+)
+
+
+5. Average_Capacity_Per_League
+
+Purpose: Calculate average stadium capacity per league.
+
+Average_Capacity_Per_League =
+CALCULATE(
+    [Average_Stadium_Capacity],
+    ALLEXCEPT('Teams', 'Teams'[League])
+)
+
+
+6. Total_Century_Teams
+
+Purpose: Count historically old teams founded before 1900.
+
+Total_Century_Teams =
+CALCULATE(
+    [Total_Teams],
+    'Teams'[Founded_Year] < 1900
+)
+
+
+7. Total_Modern_Teams
+
+Purpose: Count modern-era teams founded from year 2000 onwards.
+
+Total_Modern_Teams =
+CALCULATE(
+    [Total_Teams],
+    'Teams'[Founded_Year] >= 2000
+)
+
+
+8. Countries_Count
+
+Purpose: Count the number of distinct countries represented.
+
+Countries_Count =
+DISTINCTCOUNT('Teams'[Country])
+
+
+✅ Summary
+
+Calculated Columns classify teams based on stadium size and infrastructure level.
+Measures support league comparison, historical analysis, and geographic distribution.
+This table enhances insights related to club scale, facilities, and long-term development trends.

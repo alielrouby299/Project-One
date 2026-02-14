@@ -1,0 +1,210 @@
+📘 SQL Queries Documentation
+Football Analytics Database (MySQL)
+1️⃣ Database Initialization
+Create and Use Database
+CREATE DATABASE Matches;
+USE matches;
+
+
+Description:
+Creates the main database used to store football-related data and sets it as the active database.
+
+2️⃣ Viewing Raw Tables
+Display All Data from Each Table
+SELECT * FROM teams_after;
+SELECT * FROM player_info_after;
+SELECT * FROM player_performance_after;
+SELECT * FROM matches_after;
+
+
+Purpose:
+Used to explore the raw structure and contents of each table before analysis.
+
+3️⃣ Selecting Specific Columns
+Teams Basic Information
+SELECT ï»¿Team_ID, Team_Name, League
+FROM teams_after;
+
+Teams Detailed Information
+SELECT Founded_Year, Country, Stadium_Capacity, Coach_Name
+FROM teams_after;
+
+Match Details
+SELECT Referee, Stadium, Ticket_Price, Is_Playoff
+FROM matches_after;
+
+Player Basic Attributes
+SELECT Age, Nationality, Injury_Status
+FROM player_info_after;
+
+
+Purpose:
+Improves performance and clarity by selecting only relevant columns.
+
+4️⃣ Sorting Data (ORDER BY)
+Sort Teams by League
+SELECT Team_Name, League
+FROM teams_after
+ORDER BY League;
+
+Sort Player Performance by Minutes Played
+SELECT `Rating (1-10)`, Passes_Completed, Goals
+FROM player_performance_after
+ORDER BY Minutes_Played;
+
+5️⃣ Filtering Data (WHERE)
+Filter Teams by League
+SELECT *
+FROM teams_after
+WHERE League = 'Premier League';
+
+Players Older Than 30
+SELECT *
+FROM player_info_after
+WHERE Age > 30;
+
+Injured Players Above Age 25
+SELECT *
+FROM player_info_after
+WHERE Age > 25 AND Injury_Status = 'Injured';
+
+Height or Nationality Condition
+SELECT *
+FROM player_info_after
+WHERE `Height (cm)` > 175
+   OR Nationality = 'Germany';
+
+6️⃣ DISTINCT Values
+Unique Leagues
+SELECT DISTINCT League
+FROM teams_after;
+
+
+Purpose:
+Removes duplicate values to identify unique categories.
+
+7️⃣ Aliases (AS)
+SELECT Team_Name AS Team, League AS Competition
+FROM teams_after;
+
+
+Purpose:
+Improves readability of query results.
+
+8️⃣ Pattern Matching (LIKE)
+Names Starting with "A"
+SELECT *
+FROM player_info_after
+WHERE Name LIKE 'A%';
+
+Names Not Containing "son"
+SELECT *
+FROM player_info_after
+WHERE Name NOT LIKE '%son%';
+
+9️⃣ NULL Handling
+Non-Null Assists
+SELECT *
+FROM player_performance_after
+WHERE Assists IS NOT NULL;
+
+Non-Null Goals
+SELECT *
+FROM player_performance_after
+WHERE Goals IS NOT NULL;
+
+🔟 Limiting Results
+Top 5 Oldest Players
+SELECT *
+FROM player_info_after
+ORDER BY Age DESC
+LIMIT 5;
+
+1️⃣1️⃣ Calculated Columns
+Age Next Year
+SELECT Name, Age, Age + 1 AS Age_Next_Year
+FROM player_info_after;
+
+Player Info String
+SELECT CONCAT(Name, ' - ', Nationality) AS Player_Info
+FROM player_info_after;
+
+1️⃣2️⃣ String Functions
+SELECT Name, LENGTH(Name) AS Name_Length
+FROM player_info_after;
+
+SELECT UPPER(Name) AS Upper_Name,
+       LOWER(Nationality) AS Lower_Nationality
+FROM player_info_after;
+
+1️⃣3️⃣ Numeric Functions
+SELECT Name, ROUND(Age, 0) AS Rounded_Age
+FROM player_info_after;
+
+1️⃣4️⃣ Aggregation Functions
+Count Matches
+SELECT COUNT(*)
+FROM matches_after;
+
+Height Statistics
+SELECT 
+    AVG(`Height (cm)`) AS Avg_Height,
+    MAX(`Height (cm)`) AS Max_Height,
+    MIN(`Height (cm)`) AS Min_Height
+FROM player_info_after;
+
+1️⃣5️⃣ JOIN Operations
+Players with Their Teams
+SELECT p.Name, p.Age, t.Team_Name
+FROM player_info_after p
+JOIN teams_after t
+ON t.ï»¿Team_ID = p.Team_ID;
+
+Players in La Liga
+SELECT p.Name, t.Team_Name, t.League
+FROM player_info_after p
+JOIN teams_after t
+ON p.Team_ID = t.ï»¿Team_ID
+WHERE t.League = 'La Liga';
+
+Players Sorted by Age
+SELECT p.Name, p.Age, t.Team_Name
+FROM player_info_after p
+JOIN teams_after t
+ON p.Team_ID = t.ï»¿Team_ID
+ORDER BY p.Age DESC;
+
+1️⃣6️⃣ Player Performance Analysis
+Player Goals & Assists
+SELECT p.Name, pp.Goals, pp.Assists
+FROM player_performance_after pp
+JOIN player_info_after p
+ON pp.ï»¿Player_ID = p.ï»¿Player_ID;
+
+Full Player Performance with Team
+SELECT p.Name, t.Team_Name, pp.Goals, pp.Assists
+FROM player_performance_after pp
+JOIN player_info_after p
+ON pp.ï»¿Player_ID = p.ï»¿Player_ID
+JOIN teams_after t
+ON p.Team_ID = t.ï»¿Team_ID;
+
+Players Who Scored Goals
+SELECT p.Name, pp.Goals
+FROM player_performance_after pp
+JOIN player_info_after p
+ON pp.ï»¿Player_ID = p.ï»¿Player_ID
+WHERE pp.Goals > 0;
+
+
+
+✅ Final Notes
+
+Queries are written progressively from basic to advanced.
+
+Demonstrates strong understanding of:
+SELECT fundamentals
+Filtering & sorting
+Aggregations
+JOIN operations
+Suitable for Data Analyst Portfolio Projects.
